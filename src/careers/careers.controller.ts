@@ -37,10 +37,7 @@ export class CareersController {
 
   @Patch(':id')
   @ApiOperation({ summary: 'Update a career opening' })
-  update(
-    @Param('id', ParseUUIDPipe) id: string,
-    @Body() dto: UpdateCareerDto,
-  ) {
+  update(@Param('id', ParseUUIDPipe) id: string, @Body() dto: UpdateCareerDto) {
     return this.careersService.update(id, dto);
   }
 
